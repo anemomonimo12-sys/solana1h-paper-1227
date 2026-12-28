@@ -82,11 +82,15 @@ function momentum(s: Series, bars: number): number | null {
   return now / then - 1;
 }
 
+function blendedScore(trend: number, short: number): number {
+  return trend + SHORT_WEIGHT * short;
+}
+
 function score(s: Series): number | null {
   const trend = momentum(s, LOOKBACK);
   const short = momentum(s, SHORT);
   if (trend === null || short === null) return null;
-  return trend + SHORT_WEIGHT * short;
+  return blendedScore(trend, short);
 }
 
 await runBars({
