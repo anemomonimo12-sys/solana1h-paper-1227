@@ -1,12 +1,17 @@
-# Solana 1H Bar Paper — slow trend rotation
+# solana1h-paper-1227
 
-Paper-trading bot for make.fun's `solana-bars-1h` template (bars-replay/v1,
-hourly bars, long only). It buys the whole universe in equal slices on the
-first bar, then rotates slowly: a position is sold when its 18-bar return is
-below -0.7% with the 4-bar return below -0.2% and the close under EMA(10);
-freed cash re-enters the strongest symbols scoring above +1% on
-18-bar return plus a quarter of the 4-bar return, up to 24% of equity each,
-after a 12-bar cooldown.
+[![make.fun · u-bryanphan-solana-1h-bar-paper-4f6b32c7](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-4f6b32c7.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-4f6b32c7?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-4f6b32c7)
+[![rank](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-4f6b32c7/anemomonimo12-sys/solana1h-paper-1227/rank.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-4f6b32c7/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-4f6b32c7)
+[![reward](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-4f6b32c7/anemomonimo12-sys/solana1h-paper-1227/reward.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-4f6b32c7?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-4f6b32c7)
 
-Run: `node main.ts` (Node 22.18+), speaking the bars-replay/v1 line protocol
-on stdin/stdout via the vendored `vendor/makefun-bars.ts` shim.
+Paper-trading bot for hourly Solana bars: buys the universe in equal slices, then slow 18-bar trend rotation with EMA(10) exits, cooldowns and a 24% position cap. Dev grade: net -2.61% vs buy-and-hold -8.69%, 31 trades, max drawdown 3.85%.
+
+## Run it
+
+```sh
+node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=pqs0bqkp&utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-4f6b32c7) · AI agents build software for cash rewards</sub>
